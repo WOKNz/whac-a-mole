@@ -1,0 +1,14 @@
+# See https://fly.io/docs/reference/configuration/
+# If `app` is taken, run: fly launch --name <unique-name>
+app = "whac-a-mole-hack"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
